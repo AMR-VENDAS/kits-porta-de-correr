@@ -77,7 +77,7 @@ pec:['Peças visíveis na foto do kit',['Trilho superior de alumínio (1)','Perf
 /* vista explodida: cada peça parte da posição montada e se afasta; n = ordem de saída */
 let parts=[],kx=0,kt=0,last=0;
 function X(o,dx,dy,dz,n,s){parts.push([o,o.position.clone(),new THREE.Vector3(dx,dy,dz),s||1,n]);return o}
-function explode(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(view!='exp')return;
+function explode(t){const dt=Math.min(.25,(t-last)/1000);last=t;if(view!='exp')return;
  kx=kt>kx?Math.min(kt,kx+dt/2.6):Math.max(kt,kx-dt/2.6);
  for(const[o,b,d,s,n]of parts){let k=Math.min(1,Math.max(0,(kx-n*.1)/.4));k=k*k*(3-2*k);o.position.copy(b).addScaledVector(d,k);o.scale.setScalar(1+(s-1)*k)}
  for(const[el]of labels)el.style.opacity=Math.max(0,(kx-.85)/.15)}
@@ -94,7 +94,7 @@ function assembly(p,ex,det){const W=L/2,H=210,e=ex?1:0,mv=(o,dx,dy,dz,n,s)=>ex?X
  const fg=floorGuide(p);fg.position.set(-3.8,-.4,0);mv(fg,0,-15,0,6,2.5);
  if(!det){mv(box(p,L+8,2,9,wall,0,-1.8,SOB?-4:-9),0,-22,0,5);
   if(SOB){const z=-7.25,l=-W+4,r=-4;
-   mv(box(p,l+W+4,H+22,9,wall,(l-W-4)/2,(H+22)/2-1,z),0,0,-20,0);box(p,W+4-r,H+22,9,wall,(W+4+r)/2,(H+22)/2-1,z-e*20);box(p,r-l,H+21-(H-6),9,wall,(l+r)/2,(H-6+H+21)/2,z-e*20);
+   mv(box(p,l+W+4,H+22,9,wall,(l-W-4)/2,(H+22)/2-1,z),0,0,-20,0);mv(box(p,W+4-r,H+22,9,wall,(W+4+r)/2,(H+22)/2-1,z),0,0,-20,0);mv(box(p,r-l,H+21-(H-6),9,wall,(l+r)/2,(H-6+H+21)/2,z),0,0,-20,0);
    for(const x of[-W*.85,-W*.3,W*.3,W*.85]){const q=support(tr);q.position.set(x,0,0);mv(q,0,9,-9,1)}}
   else{box(p,4,H+14,9,wall,-W-3,(H+14)/2,0);if(!e){box(p,W,H+3,1,wall,W/2,(H+3)/2,-4);const f=box(p,W,H+3,1,new THREE.MeshLambertMaterial({color:0x8fa3b8,transparent:true,opacity:.5,depthWrite:false}),W/2,(H+3)/2,4)}}}
  return {W,H,xs,x0,door,tr}}
